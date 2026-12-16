@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GeoGuessr Explored 2026 Exporter
 // @namespace    https://wrappedexporter.trausi.dev/
-// @version      1.0.0
+// @version      1.0.1
 // @description  Export a customizable PNG overview of GeoGuessr Explored 2026 stats.
 // @match        https://www.geoguessr.com/*
 // @downloadURL  https://raw.githubusercontent.com/Lonanche/wrappedexporter/main/public/geoguessr-explored-2026-exporter.user.js
@@ -141,9 +141,10 @@
   function fmtSeconds(sec) {
     if (sec == null || Number.isNaN(Number(sec))) return '—';
     const s = Number(sec);
-    if (s < 60) return `${s < 10 ? s.toFixed(1) : Math.round(s * 10) / 10}s`;
-    const mins = Math.floor(s / 60);
-    const rem = Math.round(s % 60);
+    if (s < 59.95) return `${s < 10 ? s.toFixed(1) : Math.round(s * 10) / 10}s`;
+    const total = Math.round(s);
+    const mins = Math.floor(total / 60);
+    const rem = total % 60;
     return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`;
   }
 
@@ -165,7 +166,11 @@
     }
   }
 
-  const fmtWeekday = (i) => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][i] ?? '—';
+  function fmtWeekday(i) {
+    if (i == null || Number.isNaN(Number(i))) return '—';
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return days[((Number(i) % 7) + 7) % 7] ?? '—';
+  }
 
   function fmtShortDate(iso) {
     if (!iso) return '—';
@@ -201,7 +206,11 @@
 
     const totalWins = modes.reduce((a, m) => a + m.wins, 0);
     const totalLosses = modes.reduce((a, m) => a + m.losses, 0);
-    const winPct = totalWins + totalLosses > 0 ? Math.round((totalWins / (totalWins + totalLosses)) * 100) : null;
+    let winPct = null;
+    if (totalWins + totalLosses > 0) {
+      const raw = Math.round((totalWins / (totalWins + totalLosses)) * 100);
+      winPct = Math.min(Math.max(raw, totalWins > 0 ? 1 : 0), totalLosses > 0 ? 99 : 100);
+    }
     return { modes, totalWins, totalLosses, winPct };
   }
 
@@ -638,8 +647,9 @@
             fillCard(ctx, rx, y, rightW, 82, R, T.card, T.border);
             const months = (w.overallMonthlyGames || []).slice(0, 12);
             while (months.length < 12) months.push(0);
-            const maxVal = Math.max(1, ...months);
-            const peakIdx = months.indexOf(Math.max(...months));
+            const peakVal = Math.max(...months);
+            const maxVal = Math.max(1, peakVal);
+            const peakIdx = peakVal > 0 ? months.indexOf(peakVal) : -1;
             const mShort = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
             const mFull = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -647,10 +657,12 @@
             ctx.font = `600 10px ${FONT}`;
             ctx.fillText('MONTHLY ACTIVITY', rx + 14, y + 11);
 
-            ctx.textAlign = 'right';
-            ctx.fillStyle = T.accent;
-            ctx.font = `600 10.5px ${FONT}`;
-            ctx.fillText(`Peak: ${mFull[peakIdx]} (${fmtNum(months[peakIdx])} games)`, rx + rightW - 14, y + 10.5);
+            if (peakIdx >= 0) {
+              ctx.textAlign = 'right';
+              ctx.fillStyle = T.accent;
+              ctx.font = `600 10.5px ${FONT}`;
+              ctx.fillText(`Peak: ${mFull[peakIdx]} (${fmtNum(months[peakIdx])} games)`, rx + rightW - 14, y + 10.5);
+            }
 
             const chartX = rx + 14;
             const barW = (rightW - 28 - 77) / 12;
@@ -1000,7 +1012,7 @@
               ctx.fillText(c.title, x + 14, y + 10);
 
               const name = c.person?.nick || 'None';
-              drawAvatar(ctx, c.avatar, x + 30, y + 43, 17, name);
+              drawAvatar(ctx, c.avatar, x + 30, y + 43, 17, c.person ? name : '—');
 
               const pillTxt = c.games ? `${fmtNum(c.games)} games` : '';
               ctx.font = `600 10.5px ${FONT}`;
