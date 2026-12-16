@@ -369,10 +369,10 @@ body {
 }
 
 .empty-state {
-  margin: auto;
-  max-width: 460px;
+  margin: 40px auto 0;
+  max-width: 640px;
   text-align: center;
-  padding: 32px 24px;
+  padding: 28px 24px;
   border-radius: 16px;
   background: #12162A;
   border: 1px solid rgba(218, 230, 255, 0.10);
@@ -386,8 +386,66 @@ body {
 }
 
 .empty-sub {
-  margin: 8px 0 18px;
+  margin: 8px 0 0;
   font-size: 13px;
   line-height: 1.5;
   color: #94A0C2;
+}
+
+.inline-link {
+  color: #64E6C5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.inline-link:hover {
+  text-decoration: underline;
+}
+
+.howto-box {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #1B213B;
+  border: 1px solid rgba(218, 230, 255, 0.095);
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .howto-box {
+    grid-template-columns: 1fr;
+  }
+  .howto-img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.howto-steps {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #D7E0F6;
+}
+
+.howto-steps li + li {
+  margin-top: 6px;
+}
+
+.howto-steps strong {
+  color: #F0F4FC;
+}
+
+.howto-img {
+  display: block;
+  width: 220px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(218, 230, 255, 0.14);
+  box-shadow: 0 8px 20px rgba(4, 7, 18, 0.45);
 }

@@ -7,6 +7,8 @@ Web app and Tampermonkey userscript for exporting a customizable PNG overview of
 - Direct install (via site): `https://wrappedexporter.trausi.dev/geoguessr-explored-2026-exporter.user.js`
 - Raw GitHub (auto-update URL): `https://raw.githubusercontent.com/Lonanche/wrappedexporter/main/public/geoguessr-explored-2026-exporter.user.js`
 
+After installing in Tampermonkey, open `https://www.geoguessr.com/explored` (works on both private and public recaps) and click the **Export Overview** button in the bottom-left corner.
+
 ## Deploy on Cloudflare
 
 1. In Cloudflare Dashboard → **Workers & Pages** → **Create** → **Import a repository**, select `Lonanche/wrappedexporter`.

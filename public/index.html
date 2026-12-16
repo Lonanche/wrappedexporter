@@ -40,7 +40,7 @@
       <button type="submit" id="fetch-btn" class="btn primary">Generate</button>
     </form>
     <div class="input-meta">
-      <span>Works with any public Explored recap. For private recaps, install the Tampermonkey script and open <code>geoguessr.com/explored</code>.</span>
+      <span>Works with any public Explored link. For private recaps, install the Tampermonkey script, open <a class="inline-link" href="https://www.geoguessr.com/explored" target="_blank" rel="noopener">geoguessr.com/explored</a>, and click <strong>Export Overview</strong> in the bottom-left corner.</span>
     </div>
     <p id="error-msg" class="error-msg" hidden></p>
   </section>
@@ -70,8 +70,26 @@
       </div>
       <div id="stage" class="stage">
         <div class="empty-state">
-          <p class="empty-title">Paste a GeoGuessr Explored 2026 link to get started</p>
+          <p class="empty-title">Paste a GeoGuessr Explored 2026 link above</p>
           <p class="empty-sub">Includes Classic &amp; Duels 5k/0-pt splits, 25k games, Duels best/worst regions, round timings, and teammate game counts.</p>
+
+          <div class="howto-box">
+            <div class="howto-text">
+              <div class="row-label">Using the Tampermonkey Script</div>
+              <ol class="howto-steps">
+                <li>Click <strong>Install Tampermonkey Script</strong> in the top-right (requires Tampermonkey).</li>
+                <li>Open <a class="inline-link" href="https://www.geoguessr.com/explored" target="_blank" rel="noopener">geoguessr.com/explored</a> (works on both private &amp; public recaps).</li>
+                <li>Click the <strong>Export Overview</strong> button in the <strong>bottom-left corner</strong> to customize and export your PNG.</li>
+              </ol>
+            </div>
+            <img
+              class="howto-img"
+              src="/export-button-preview.jpg"
+              alt="Export Overview button shown in the bottom-left corner of geoguessr.com/explored"
+              width="220"
+              height="143"
+            />
+          </div>
         </div>
       </div>
     </section>
