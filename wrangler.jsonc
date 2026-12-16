@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wrappedexporter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/geoguessr-explored-2026-exporter.user.js"]
+  },
+  "routes": [
+    {
+      "pattern": "wrappedexporter.trausi.dev",
+      "custom_domain": true
+    }
+  ]
+}

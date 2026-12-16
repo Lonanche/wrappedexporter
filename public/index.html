@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GeoGuessr Explored 2026 Exporter</title>
+  <meta name="description" content="Export a customizable PNG overview of GeoGuessr Explored 2026 stats or install the Tampermonkey userscript." />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand">
+      <svg class="brand-pin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5C4.5 15.13 12 22 12 22C12 22 19.5 15.13 19.5 9.5C19.5 5.36 16.14 2 12 2Z" fill="#64E6C5"/>
+        <circle cx="12" cy="9.5" r="3" fill="#12162A"/>
+      </svg>
+      <div>
+        <h1>GeoGuessr Explored 2026 Exporter</h1>
+        <p>Generate a compact PNG overview from any public Explored link</p>
+      </div>
+    </div>
+    <a class="install-btn" href="/geoguessr-explored-2026-exporter.user.js">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Install Tampermonkey Script
+    </a>
+  </header>
+
+  <section class="input-bar">
+    <form id="lookup-form" class="lookup-form" autocomplete="off">
+      <input
+        id="explored-input"
+        type="text"
+        placeholder="Paste public Explored link (https://www.geoguessr.com/explored/...) or user ID"
+        aria-label="GeoGuessr Explored link or user ID"
+      />
+      <button type="submit" id="fetch-btn" class="btn primary">Generate</button>
+    </form>
+    <div class="input-meta">
+      <span>Works with any public Explored recap. For private recaps, install the Tampermonkey script and open <code>geoguessr.com/explored</code>.</span>
+    </div>
+    <p id="error-msg" class="error-msg" hidden></p>
+  </section>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="controls">
+        <div class="row-label">Presets</div>
+        <div class="presets">
+          <button type="button" class="chip" data-preset="all">All</button>
+          <button type="button" class="chip" data-preset="minimal">Minimal</button>
+          <button type="button" class="chip" data-preset="classic">Classic</button>
+          <button type="button" class="chip" data-preset="duels">Duels</button>
+        </div>
+      </div>
+      <div id="checklist" class="checklist"></div>
+    </aside>
+
+    <section class="preview-pane">
+      <div class="preview-topbar">
+        <span id="dims-label" class="dims">Paste a public Explored link above to generate</span>
+        <div class="actions">
+          <button type="button" id="share-btn" class="btn" disabled>Copy Link</button>
+          <button type="button" id="copy-btn" class="btn" disabled>Copy PNG</button>
+          <button type="button" id="download-btn" class="btn primary" disabled>Download PNG</button>
+        </div>
+      </div>
+      <div id="stage" class="stage">
+        <div class="empty-state">
+          <p class="empty-title">Paste a GeoGuessr Explored 2026 link to get started</p>
+          <p class="empty-sub">Includes Classic &amp; Duels 5k/0-pt splits, 25k games, Duels best/worst regions, round timings, and teammate game counts.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
